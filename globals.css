@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #f6ead5;
+  --color-accent: #e6a04d;
+  --color-accent-strong: #f0b45d;
+  --color-shadow-cool: #27333a;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --accent: #e6a04d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #17120f;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 80%, white);
+  outline-offset: 3px;
+}
+
+.hero-bg {
+  background-image: url("/bg/scene-wide.png");
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.vinyl-spin {
+  animation: spin 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-spin[data-playing="true"] {
+  animation-play-state: running;
+}
+
+.clock-colon {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+.glass-pill {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.055));
+  backdrop-filter: blur(24px) saturate(1.7);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: 0 16px 48px -12px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+.seek-track {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.seek-fill {
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.seek-knob {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.seek-wrap:hover .seek-knob,
+.seek-wrap:focus-within .seek-knob {
+  opacity: 1;
+}
+
+.youtube-artwork {
+  min-width: 200px;
+  min-height: 200px;
+}
+
+@media (max-width: 639px) {
+  .youtube-artwork {
+    min-width: 200px;
+    min-height: 200px;
+  }
+}
